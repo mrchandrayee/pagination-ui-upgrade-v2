@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f5fa">
+<title>Pagination UI Upgrade V2</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>PAGINATION UI UPGRADE V2</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo basic-demo">
+    <h2>BASIC PAGINATION</h2>
+    <nav class="basic-pagination" aria-label="Basic pagination" id="basicPagination">
+      <button class="basic-arrow" data-action="prev" aria-label="Previous page">‹</button>
+      <button class="basic-page" data-page="1">1</button>
+      <button class="basic-page" data-page="2">2</button>
+      <button class="basic-page" data-page="3">3</button>
+      <button class="basic-page" data-page="4">4</button>
+      <button class="basic-page" data-page="5">5</button>
+      <button class="basic-arrow" data-action="next" aria-label="Next page">›</button>
+    </nav>
+  </section>
+
+  <div class="follow">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM PAGINATION</h2>
+    <div class="premium-card">
+      <nav class="premium-pagination" id="premiumPagination" aria-label="Premium pagination"></nav>
+      <div class="premium-footer">
+        <div class="pagination-info"><span class="info-icon">ⓘ</span><span id="rangeInfo">Showing 41–50 of 100</span></div>
+        <div class="pagination-settings">
+          <label class="entries-control">Show
+            <select id="entriesSelect" aria-label="Entries per page">
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
+            entries
+          </label>
+          <label class="goto-control">Go to
+            <input id="gotoInput" type="number" min="1" max="10" value="5" aria-label="Go to page">
+          </label>
+          <button class="go-button" id="goButton" type="button">Go</button>
+        </div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="Visible code excerpts">
+    <article class="code-window">
+      <div class="code-head"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;div class="premium-card"&gt;
+  &lt;nav class="premium-pagination"&gt;
+    &lt;button class="premium-arrow"&gt;&lt;/button&gt;
+    &lt;div class="premium-pages"&gt;
+      &lt;button class="premium-page active"&gt;
+        1
+      &lt;/button&gt;
+      &lt;button class="premium-page"&gt;2&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button class="premium-arrow"&gt;&lt;/button&gt;
+  &lt;/nav&gt;
+  &lt;div class="premium-footer"&gt;
+    &lt;div class="pagination-info"&gt;&lt;/div&gt;
+    &lt;div class="pagination-settings"&gt;
+      &lt;select class="page-size-control"&gt;&lt;/select&gt;
+      &lt;input type="number" class="goto-input"&gt;
+      &lt;button class="goto-button"&gt;Go&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-window">
+      <div class="code-head"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.premium-pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.premium-arrow, .premium-page {
+  background: linear-gradient(145deg,
+    #eff1ff, #fff);
+  border: 1px solid #e4e6f6;
+  border-radius: 15px;
+  box-shadow: 0 9px 16px rgba(56,65,130,.08),
+    inset 0 2px 3px rgba(255,255,255,.95);
+  transition: all 0.3s ease;
+}
+.premium-page.active {
+  color: #fff;
+  background: linear-gradient(135deg,
+    #7357ed, #3875ed);
+  box-shadow: 0 13px 22px rgba(70,70,220,.25);
+}</code></pre>
+    </article>
+    <article class="code-window js-window">
+      <div class="code-head"><i></i><i></i><i></i><span>JS</span></div>
+      <pre><code>premiumPagination.addEventListener("click", (e) =&gt; {
+  const button = e.target.closest("button[data-action]");
+  if (!button || button.disabled) return;
+  const action = button.dataset.action;
+  if (action === "prev") currentPage--;
+  if (action === "next") currentPage++;
+  updatePremiumPagination();
+});</code></pre>
+    </article>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
